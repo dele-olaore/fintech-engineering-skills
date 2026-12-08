@@ -61,7 +61,7 @@ Signals not checked: RS-03: no coverage file given; coverage was not measured; R
 
 Limits: risk comes from the diff and the signals listed; this plan does not run tests, and coverage is only reported when a coverage file was given.
 
-This change touches money. Run money-correctness-reviewer for a deeper check.
+This change touches money. Run [money-correctness-reviewer](https://www.agensi.io/skills/money-correctness-reviewer-find-payment-bugs-before-merge) for a deeper check.
 ```
 
 And the Jest stub it wrote, `test-plan/test-plan-stubs/src/payments/refund.test.ts`:

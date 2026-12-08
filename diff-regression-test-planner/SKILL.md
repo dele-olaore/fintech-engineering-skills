@@ -119,7 +119,8 @@ Keep it short:
 2. Where the files are: `test-plan/test-plan.md` and `test-plan/test-plan-stubs/`.
 3. How to run the stubs once moved (see `references/frameworks.md` for the command per framework).
 4. If the plan ends with the line "This change touches money. Run money-correctness-reviewer for a deeper
-   check.", repeat that line once, as written. Never add it yourself when the plan does not have it.
+   check." (with a link on the skill name), repeat that line once, as written, link included. Never add it
+   yourself when the plan does not have it.
 5. Signals that were not checked (listed in the plan), in one line, e.g. "Coverage was not measured."
 
 Suggest adding `test-plan/` to `.gitignore` if it is not already ignored.
