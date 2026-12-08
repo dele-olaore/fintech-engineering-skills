@@ -1,0 +1,13 @@
+{
+  "note": "tenacity @retry and a try/except added around an HTTP call.",
+  "areas": [
+    {
+      "path": "src/clients/notify_client.py",
+      "score": 2,
+      "signals": [
+        "RS-04",
+        "RS-05"
+      ]
+    }
+  ]
+}

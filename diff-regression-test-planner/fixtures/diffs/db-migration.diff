@@ -1,0 +1,13 @@
+diff --git a/migrations/20261201_add_user_preferences.sql b/migrations/20261201_add_user_preferences.sql
+new file mode 100644
+index 0000000..3c84f1a
+--- /dev/null
++++ b/migrations/20261201_add_user_preferences.sql
+@@ -0,0 +1,7 @@
++-- User display preferences.
++CREATE TABLE user_preferences (
++    user_id    BIGINT PRIMARY KEY REFERENCES users(id),
++    theme      TEXT NOT NULL DEFAULT 'system',
++    locale     TEXT NOT NULL DEFAULT 'en',
++    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
++);

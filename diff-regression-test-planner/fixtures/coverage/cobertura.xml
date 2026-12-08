@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<coverage version="1">
+  <sources><source>/home/ci/shop</source></sources>
+  <packages><package name="payments"><classes>
+    <class name="refund.ts" filename="src/payments/refund.ts"><lines><line number="11" hits="3"/><line number="12" hits="3"/><line number="13" hits="3"/><line number="14" hits="3"/><line number="15" hits="3"/><line number="16" hits="0"/><line number="18" hits="3"/><line number="19" hits="3"/><line number="20" hits="3"/><line number="21" hits="0"/><line number="23" hits="3"/></lines></class>
+  </classes></package></packages>
+</coverage>

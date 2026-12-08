@@ -1,0 +1,12 @@
+{
+  "note": "New table with no money/auth/PII columns: schema change only.",
+  "areas": [
+    {
+      "path": "migrations/20261201_add_user_preferences.sql",
+      "score": 2,
+      "signals": [
+        "RS-02"
+      ]
+    }
+  ]
+}

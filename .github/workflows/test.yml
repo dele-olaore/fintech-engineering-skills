@@ -8,14 +8,31 @@ jobs:
   unittest:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.10", "3.x"]
+    env:
+      # The stub-run tests fail instead of skipping when a toolchain is missing.
+      REQUIRE_TOOLCHAINS: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      # Each skill folder with a tests/ directory runs its own suite from its own folder.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      # pytest is only needed to run the generated pytest stubs; the skill's own tests use unittest.
+      - run: python -m pip install pytest
       - name: Run every skill's unittest suite
         run: |
           set -e
@@ -29,7 +46,7 @@ jobs:
             echo "::endgroup::"
           done
           [ $found = 1 ] || echo "no skill test suites yet"
-      - name: Standard library only, no network modules
+      - name: Standard library only, no network modules in skill scripts
         run: |
           if grep -rnE '^\s*(import|from)\s+(requests|urllib|http|socket|httpx|aiohttp)\b' --include='*.py' */scripts 2>/dev/null; then
             echo "network module imported in a skill script" >&2; exit 1

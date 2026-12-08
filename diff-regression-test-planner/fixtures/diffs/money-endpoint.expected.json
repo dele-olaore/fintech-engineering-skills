@@ -1,0 +1,15 @@
+{
+  "note": "New refund route in payments code: money, public route, new if/try, new catch. Plan must carry the upsell line.",
+  "areas": [
+    {
+      "path": "src/payments/refund.ts",
+      "score": 7,
+      "signals": [
+        "RS-01:money",
+        "RS-02",
+        "RS-04",
+        "RS-05"
+      ]
+    }
+  ]
+}

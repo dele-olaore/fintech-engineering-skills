@@ -1,0 +1,31 @@
+diff --git a/README.md b/README.md
+index dd27e3c..6d75905 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,3 @@
+ # Shop service
+ 
+-Run `make dev` to start the service.
++Run `make dev` to start the service locally. See docs/guide.md for details.
+diff --git a/docs/guide.md b/docs/guide.md
+index ea4af80..c767eb1 100644
+--- a/docs/guide.md
++++ b/docs/guide.md
+@@ -1,3 +1,3 @@
+ # Guide
+ 
+-Refunds are processed by the payments module.
++Refunds are processed by the payments module. Fees are in `src/payments/fees.py`.
+diff --git a/src/payments/fees.py b/src/payments/fees.py
+index 6f34a66..83b531f 100644
+--- a/src/payments/fees.py
++++ b/src/payments/fees.py
+@@ -1,5 +1,5 @@
+-# Fee helpers.
++# Fee helpers for card payments.
+ 
+ def card_fee(amount_minor):
+-    # 1.5% of the amount, in minor units.
+-    return amount_minor * 15 // 1000
++    # 1.5% of the amount, in minor units, rounded down.
++    return amount_minor  *  15 // 1000

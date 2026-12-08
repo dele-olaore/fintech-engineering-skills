@@ -1,0 +1,22 @@
+diff --git a/src/payments/refund.ts b/src/payments/refund.ts
+index 63d4971..c839ea8 100644
+--- a/src/payments/refund.ts
++++ b/src/payments/refund.ts
+@@ -7,3 +7,17 @@ router.get('/refunds/:id', async (req, res) => {
+   const refund = await refunds.find(req.params.id);
+   res.json(refund);
+ });
++
++router.post('/refunds', async (req, res) => {
++  const { chargeId, amountMinor } = req.body;
++  try {
++    const charge = await refunds.charge(chargeId);
++    if (amountMinor > charge.amountMinor) {
++      return res.status(422).json({ error: 'refund exceeds charge' });
++    }
++    const refund = await refunds.create(chargeId, amountMinor);
++    res.status(201).json(refund);
++  } catch (err) {
++    res.status(502).json({ error: 'refund failed' });
++  }
++});
