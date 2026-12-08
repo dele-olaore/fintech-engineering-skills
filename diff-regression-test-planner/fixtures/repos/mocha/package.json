@@ -1,0 +1,6 @@
+{
+  "name": "mocha-fixture",
+  "private": true,
+  "scripts": { "test": "mocha" },
+  "devDependencies": { "mocha": "^10.7.0" }
+}

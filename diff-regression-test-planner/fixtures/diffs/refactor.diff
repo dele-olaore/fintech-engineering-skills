@@ -1,0 +1,21 @@
+diff --git a/src/reports/summary.py b/src/reports/summary.py
+index 08f8a4a..45fd5a3 100644
+--- a/src/reports/summary.py
++++ b/src/reports/summary.py
+@@ -1,9 +1,10 @@
++def _done_rows(rows):
++    return [row for row in rows if row.status == "done"]
++
++
+ def build_summary(rows):
+-    total = 0
+-    count = 0
+-    for row in rows:
+-        if row.status == "done":
+-            total += row.value
+-            count += 1
++    done = _done_rows(rows)
++    total = sum(row.value for row in done)
++    count = len(done)
+     average = total / count if count else 0
+     return {"total": total, "count": count, "average": average}

@@ -1,0 +1,26 @@
+{
+  "note": "README and guide edits, plus a comment-only and spacing-only change in payments code: no tests needed, no upsell.",
+  "areas": [
+    {
+      "path": "README.md",
+      "score": 0,
+      "signals": [
+        "RS-07"
+      ]
+    },
+    {
+      "path": "docs/guide.md",
+      "score": 0,
+      "signals": [
+        "RS-07"
+      ]
+    },
+    {
+      "path": "src/payments/fees.py",
+      "score": 0,
+      "signals": [
+        "RS-07"
+      ]
+    }
+  ]
+}

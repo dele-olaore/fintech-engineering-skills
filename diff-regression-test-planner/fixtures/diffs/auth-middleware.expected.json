@@ -1,0 +1,14 @@
+{
+  "note": "Token verification and role check added to auth middleware.",
+  "areas": [
+    {
+      "path": "src/middleware/auth.go",
+      "score": 5,
+      "signals": [
+        "RS-01:auth",
+        "RS-04",
+        "RS-05"
+      ]
+    }
+  ]
+}

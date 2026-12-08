@@ -1,0 +1,36 @@
+diff --git a/src/middleware/auth.go b/src/middleware/auth.go
+index 762774e..31ef2f5 100644
+--- a/src/middleware/auth.go
++++ b/src/middleware/auth.go
+@@ -1,14 +1,27 @@
+ package middleware
+ 
+-import "net/http"
++import (
++	"net/http"
++	"strings"
++)
+ 
+-// RequireUser rejects requests without a session.
++// RequireUser rejects requests without a valid session token for a member.
+ func RequireUser(next http.Handler) http.Handler {
+ 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-		if r.Header.Get("Authorization") == "" {
++		header := r.Header.Get("Authorization")
++		if header == "" {
+ 			http.Error(w, "unauthorised", http.StatusUnauthorized)
+ 			return
+ 		}
+-		next.ServeHTTP(w, r)
++		claims, err := verifyToken(strings.TrimPrefix(header, "Bearer "))
++		if err != nil {
++			http.Error(w, "unauthorised", http.StatusUnauthorized)
++			return
++		}
++		if !claims.HasRole("member") {
++			http.Error(w, "forbidden", http.StatusForbidden)
++			return
++		}
++		next.ServeHTTP(w, r.WithContext(withClaims(r.Context(), claims)))
+ 	})
+ }

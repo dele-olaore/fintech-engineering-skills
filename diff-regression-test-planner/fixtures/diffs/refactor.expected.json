@@ -1,0 +1,10 @@
+{
+  "note": "Extract-function refactor with no new branching or error handling.",
+  "areas": [
+    {
+      "path": "src/reports/summary.py",
+      "score": 0,
+      "signals": []
+    }
+  ]
+}
