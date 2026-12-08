@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-08)
+
+- The money line at the end of a plan now links to money-correctness-reviewer on Agensi.
+
 ## 1.0.0 (2026-12-08)
 
 First release.

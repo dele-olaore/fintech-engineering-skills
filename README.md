@@ -20,7 +20,7 @@ npx skills add dele-olaore/fintech-engineering-skills
 Or copy the `diff-regression-test-planner/` folder into your agent's skills folder (for Claude Code,
 `~/.claude/skills/` or `.claude/skills/` in your repo).
 
-Status: all three skills are at 1.0.0 (released 2026-12-08). See each skill's `README.md` and `CHANGELOG.md`.
+Status: diff-regression-test-planner 1.0.1, the paid skills 1.0.0 (all released 2026-12-08). See each skill's `README.md` and `CHANGELOG.md`.
 
 ## Licence
 

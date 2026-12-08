@@ -23,7 +23,11 @@ import sys
 
 NO_TESTS = "No tests needed: this change has no code changes."
 ONLY_TESTS = "No new tests to plan: this change only touches test files ({files})."
-UPSELL = "This change touches money. Run money-correctness-reviewer for a deeper check."
+# The one upsell line (SPEC 6.10). The link is the paid skill's Agensi listing.
+UPSELL = (
+    "This change touches money. Run [money-correctness-reviewer]"
+    "(https://www.agensi.io/skills/money-correctness-reviewer-find-payment-bugs-before-merge) for a deeper check."
+)
 LIMITS = (
     "Limits: risk comes from the diff and the signals listed; this plan does not run tests, "
     "and coverage is only reported when a coverage file was given."

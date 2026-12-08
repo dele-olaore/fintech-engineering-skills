@@ -37,6 +37,11 @@ class PlanTest(unittest.TestCase):
                 if name == "money-endpoint":
                     self.assertEqual(text.count(plan.UPSELL), 1)
 
+    def test_upsell_links_to_the_listing(self):
+        # A markdown link on the skill name, pointing at the paid skill's Agensi listing.
+        self.assertIn(
+            "[money-correctness-reviewer](https://www.agensi.io/skills/money-correctness-reviewer-", plan.UPSELL)
+
     def test_table_and_limits(self):
         cases = {"src/payments/refund.ts": [
             {"name": "refunds the full charge", "type": "unit"},
