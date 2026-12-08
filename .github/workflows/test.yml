@@ -1,0 +1,36 @@
+name: test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.x"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      # Each skill folder with a tests/ directory runs its own suite from its own folder.
+      - name: Run every skill's unittest suite
+        run: |
+          set -e
+          found=0
+          for d in */tests; do
+            [ -d "$d" ] || continue
+            found=1
+            skill=${d%/tests}
+            echo "::group::$skill"
+            (cd "$skill" && python -m unittest discover -s tests -t . -v)
+            echo "::endgroup::"
+          done
+          [ $found = 1 ] || echo "no skill test suites yet"
+      - name: Standard library only, no network modules
+        run: |
+          if grep -rnE '^\s*(import|from)\s+(requests|urllib|http|socket|httpx|aiohttp)\b' --include='*.py' */scripts 2>/dev/null; then
+            echo "network module imported in a skill script" >&2; exit 1
+          fi

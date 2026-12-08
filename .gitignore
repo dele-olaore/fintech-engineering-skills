@@ -1,0 +1,16 @@
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+# generated large fixtures (ledger-reconciliation gen_fixtures.py)
+fixtures/large/
+*/fixtures/large/
+# outputs from running the skills locally
+money-review.*
+candidates*.json
+recon-out/
+test-plan.md
+test-plan-stubs/
+risk.json
+framework.json
+node_modules/
